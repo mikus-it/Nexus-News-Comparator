@@ -50,7 +50,18 @@ You need [Node.js](https://nodejs.org) 22 or newer and a Gemini API key from [Go
 
 The database file `database.sqlite` is created automatically on the first start.
 
-> **Run it only on your own computer and on a network you trust.** The app has no login, and while it is running, other devices on the same network can open the database view, delete records and read your Gemini API key.
+### Production mode
+
+`npm run dev` is all you need for normal use. To run the optimised build instead:
+
+```bash
+npm run build
+NODE_ENV=production npm start
+```
+
+In Windows PowerShell, use `$env:NODE_ENV="production"; npm start` for the second line.
+
+> **Run it only on a network you trust.** The app has no login. While it is running, other devices on the same network can use it, open the database view and delete records.
 
 ## Limitations
 
@@ -58,7 +69,6 @@ The database file `database.sqlite` is created automatically on the first start.
 - Articles behind a paywall, a cookie notice or bot protection may be read only partly or not at all.
 - An analysis can take a while, because the articles are opened one after another.
 - Results opened from the history do not show the list of sources beside the text.
-- The app currently runs in development mode only. Starting it with `NODE_ENV=production` fails.
 
 ## API
 
