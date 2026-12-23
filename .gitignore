@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# API key
+.env
+.env.*
+
+# Local database, created when the app starts
+database.sqlite
+database.sqlite-*
